@@ -952,7 +952,10 @@
   }
   function updateDisplayedRoute(){
     const fromText=`${state.from} · ${state.fromName}`, toText=`${state.to} · ${state.toName}`;
-    ['new-york-jfk-32','jfk-new-york-96'].forEach(()=>{});
+    const homeFrom=document.querySelector('.new-york-jfk-32');
+    const homeTo=document.querySelector('.london-lhr-39');
+    if(homeFrom)homeFrom.textContent=`${state.fromName.split(',')[0]} (${state.from})`;
+    if(homeTo)homeTo.textContent=`${state.toName.split(',')[0]} (${state.to})`;
     leafs().forEach(el=>{
       const t=clean(el.textContent);
       if(/^(?:JFK · New York, USA|JFK · New York)$/.test(t))el.textContent=fromText;
@@ -1074,9 +1077,14 @@
     try { homeMap(); } catch (error) { console.error('Unable to start the map.', error); }
     try { addPopularDestinationCards(); } catch (error) { console.error(error); }
     try { bindPopularDestinationCarousel(); } catch (error) { console.error(error); }
-    const from=find('New York (JFK)'); const to=find('London (LHR)');
-    const pax=find('2 Adults, Economy')||find('2 Adults · Economy')||find('2 Adults · Economy Flex')||find('2 Adults');
-    clickable(from,()=>airportPicker('from')); clickable(to,()=>airportPicker('to')); clickable(pax,passengerPicker);
+    const from=document.querySelector('.frame-27')||find('New York (JFK)');
+    const to=document.querySelector('.frame-34')||find('London (LHR)');
+    const depField=document.querySelector('.frame-41');
+    const pax=document.querySelector('.frame-48')||find('2 Adults, Economy')||find('2 Adults · Economy')||find('2 Adults · Economy Flex')||find('2 Adults');
+    clickable(from,()=>airportPicker('from'));
+    clickable(to,()=>airportPicker('to'));
+    if(depField)clickable(depField,()=>datePicker('departure'));
+    clickable(pax,passengerPicker);
     updateDisplayedDates(); bindDateFields();
     bindText('Search',()=>{save();go(routes.search)});
     bindText('Join eNAir Rewards',()=>go(routes.loyalty));

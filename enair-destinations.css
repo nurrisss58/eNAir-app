@@ -207,8 +207,8 @@ img,svg{display:block}
 [class~="7-days-in-iceland-171"],[class~="14-days-across-vietnam-bali-179"],[class~="10-days-sailing-in-greece-187"]{font-family:'Outfit',sans-serif;font-size:24px;font-weight:800;line-height:1.2;color:#ffffff}
 .northern-lights-adventure-172,.southeast-asia-explorer-180,.mediterranean-escape-188{font-family:'Geist',sans-serif;font-size:14px;line-height:1.5;color:rgba(255,255,255,.88)}
 .frame-169,.frame-177,.frame-185{position:relative;flex:1 1 0;min-width:0;height:400px;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:40px;box-sizing:border-box;background-position:center;background-size:cover;background-repeat:no-repeat}
-.frame-177{background-image:linear-gradient(rgba(15,23,42,.35),rgba(15,23,42,.35)),url("images/a22cfbb76932af50c4f91e0b1590bbed057d9cf0.jpg")}
-.frame-185{background-image:linear-gradient(rgba(15,23,42,.35),rgba(15,23,42,.35)),url("images/8e5213b1360978f7e11e35e857922cdc1d5ee45c.jpg")}
+.frame-177{background-image:linear-gradient(rgba(15,23,42,.35),rgba(15,23,42,.35)),url("images/curated-vietnam-bali.jpg")}
+.frame-185{background-image:linear-gradient(rgba(15,23,42,.35),rgba(15,23,42,.35)),url("images/curated-greece.jpg")}
 .frame-173,.frame-181,.frame-189{position:relative;display:flex;flex-direction:row;align-items:center;gap:12px;border-radius:100px;background:#ffffff;padding:12px 18px;box-sizing:border-box}
 .explore-curated-plan-174,.explore-curated-plan-182,.explore-curated-plan-190{font-family:'Geist',sans-serif;font-size:13px;font-weight:700;color:#0f172a}
 .arrow-right-175,.arrow-right-183,.arrow-right-191{width:16px;height:16px}

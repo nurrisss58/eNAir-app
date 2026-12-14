@@ -384,6 +384,38 @@ def flights():
         return jsonify({"error": "Flight availability is temporarily unavailable"}), 503
 
 
+@app.route("/api/flights/<int:flight_id>/seats")
+def flight_seats(flight_id):
+    """Returns seats already booked for a flight so the seat map reflects live Neon data."""
+    conn = None
+    cur = None
+    try:
+        conn = get_db()
+        cur = conn.cursor()
+        cur.execute("""
+            SELECT seat FROM bookings
+            WHERE flight_id = %s
+              AND COALESCE(status, 'confirmed') <> 'cancelled'
+              AND seat IS NOT NULL
+              AND seat <> '';
+        """, (flight_id,))
+        taken = set()
+        for (seat_str,) in cur.fetchall():
+            for token in re.split(r"[\s,]+", str(seat_str or "")):
+                code = token.strip().upper()
+                if re.fullmatch(r"[1-9][0-9]?[A-Z]", code):
+                    taken.add(code)
+        return jsonify({"flight_id": flight_id, "occupied": sorted(taken)})
+    except Exception:
+        app.logger.exception("Unable to load occupied seats")
+        return jsonify({"flight_id": flight_id, "occupied": []}), 200
+    finally:
+        if cur:
+            cur.close()
+        if conn:
+            conn.close()
+
+
 def _split_name(name):
     parts = (name or "").strip().split()
     first = parts[0][:80] if parts else None

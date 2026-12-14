@@ -223,6 +223,18 @@
 
   paint();
   sync();
+  if (flight && flight.id) {
+    fetch('/api/flights/' + encodeURIComponent(flight.id) + '/seats', { credentials: 'same-origin' })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!data || !Array.isArray(data.occupied) || !data.occupied.length) return;
+        data.occupied.forEach(seatId => occupied.add(seatId));
+        selected = selected.filter(id => !occupied.has(id));
+        paint();
+        sync();
+      })
+      .catch(() => {});
+  }
   document.querySelector('.summary a.link').addEventListener('click',()=>{selected=[];sync();});
 </script>
 <script src="navigation.js"></script>
