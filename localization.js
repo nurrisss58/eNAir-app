@@ -254,6 +254,44 @@
     try { localStorage.setItem(CURRENCY_KEY, code); localStorage.setItem('site_currency', code); } catch (error) { /* ignore */ }
   }
 
+  var THEME_KEY = 'enair_theme';
+  var currentTheme = (function () {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (error) { /* ignore */ }
+    return 'light';
+  })();
+
+  function ensureThemeStylesheet() {
+    if (document.querySelector('link[href="theme.css"]')) return;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'theme.css';
+    document.head.appendChild(link);
+  }
+
+  function themeIcon(mode) {
+    if (mode === 'dark') {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  }
+
+  function applyTheme(mode) {
+    currentTheme = mode === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = currentTheme;
+    try { localStorage.setItem(THEME_KEY, currentTheme); } catch (error) { /* ignore */ }
+    document.querySelectorAll('.enair-theme-toggle').forEach(function (button) {
+      button.innerHTML = themeIcon(currentTheme);
+      button.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+      button.title = currentTheme === 'dark' ? 'Switch to Daylight mode' : 'Switch to Night Flight dark mode';
+    });
+  }
+
+  document.documentElement.dataset.theme = currentTheme;
+  ensureThemeStylesheet();
+
   function syncLanguageToProfile(code) {
     try {
       if (!localStorage.getItem('enairUser')) return;
@@ -388,6 +426,21 @@
       });
       group.appendChild(currencyGroup);
 
+      var themeGroup = document.createElement('div');
+      themeGroup.className = 'enair-local-group';
+      var themeBtn = document.createElement('button');
+      themeBtn.type = 'button';
+      themeBtn.className = 'enair-theme-toggle';
+      themeBtn.setAttribute('aria-label', 'Toggle dark mode');
+      themeBtn.setAttribute('aria-pressed', String(currentTheme === 'dark'));
+      themeBtn.title = currentTheme === 'dark' ? 'Switch to Daylight mode' : 'Switch to Night Flight dark mode';
+      themeBtn.innerHTML = themeIcon(currentTheme);
+      themeBtn.addEventListener('click', function () {
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+      themeGroup.appendChild(themeBtn);
+      group.appendChild(themeGroup);
+
       var style = document.createElement('style');
       style.textContent = '.enair-local-controls{display:flex;align-items:center;gap:6px}'
         + '.enair-local-group{display:inline-flex;gap:2px;padding:3px;border:1px solid #e7eaf1;border-radius:12px;background:rgba(255,255,255,.94)}'
@@ -446,8 +499,10 @@
     window.enairLocalization = {
       language: function () { return currentLanguage; },
       currency: function () { return currentCurrency; },
+      theme: function () { return currentTheme; },
       setLanguage: applyLanguage,
       setCurrency: setCurrency,
+      setTheme: applyTheme,
       applyPrices: applyPrices
     };
     window.dispatchEvent(new CustomEvent('enair:localizationready'));
