@@ -1008,6 +1008,9 @@ def register_routes(app, get_db):
 
     @app.route("/api/bookings/<reference>/cancel", methods=["POST"])
     def api_cancel(reference):
+        user_id = session.get("user_id")
+        if not user_id:
+            return jsonify({"error": "Сначала войдите в аккаунт"}), 401
         ref = str(reference or "").strip().upper()[:16]
         data = request.get_json(silent=True) or {}
         reason = str(data.get("reason") or "Change of plans").strip()[:200]
@@ -1017,13 +1020,15 @@ def register_routes(app, get_db):
             conn = db()
             with conn, conn.cursor() as cur:
                 cur.execute("""
-                    SELECT total_price, status, refund_amount, flight_id, passengers
+                    SELECT user_id, total_price, status, refund_amount, flight_id, passengers
                     FROM bookings WHERE reference = %s FOR UPDATE;
                 """, (ref,))
                 row = cur.fetchone()
                 if not row:
                     return jsonify({"error": "Бронь не найдена"}), 404
-                price, status, previous_refund, flight_id, passengers = row
+                booking_user_id, price, status, previous_refund, flight_id, passengers = row
+                if booking_user_id is not None and booking_user_id != user_id:
+                    return jsonify({"error": "Нет доступа к этой брони"}), 403
                 total = float(price or 0)
                 fee = round(total * 0.138)
                 if status == "cancelled":

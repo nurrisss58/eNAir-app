@@ -256,16 +256,28 @@ def init_db():
             return (start + timedelta(days=days)).replace(hour=hour)
 
         for number, dep_city, arr_city, days, dep_hour, arr_hour, price, seats, aircraft in demo_flights:
-            cur.execute(
-                "SELECT 1 FROM flights WHERE seed_key = %s OR flight_number = %s LIMIT 1;",
-                ("demo-" + number, number),
-            )
-            if cur.fetchone():
-                continue
             departure = flight_time(days, dep_hour)
             arrival = flight_time(days, arr_hour)
             if arrival <= departure:
                 arrival += timedelta(days=1)
+
+            cur.execute(
+                "SELECT id, departure_time FROM flights WHERE seed_key = %s OR flight_number = %s LIMIT 1;",
+                ("demo-" + number, number),
+            )
+            existing = cur.fetchone()
+            if existing:
+                existing_id, existing_dep = existing
+                if existing_dep is None or existing_dep < now + timedelta(days=1):
+                    cur.execute("""
+                        UPDATE flights
+                        SET departure_time = %s,
+                            arrival_time = %s,
+                            seed_key = COALESCE(seed_key, %s)
+                        WHERE id = %s;
+                    """, (departure, arrival, "demo-" + number, existing_id))
+                continue
+
             cur.execute("""
                 INSERT INTO flights (
                     flight_number, departure_city, arrival_city,
@@ -541,7 +553,7 @@ def book_flight():
     могут продать одно и то же последнее место.
     """
     data = request.get_json(silent=True) or {}
-    user_id = data.get("user_id")
+    user_id = session.get("user_id")
     flight_id = data.get("flight_id")
     card_last4 = re.sub(r"\D", "", str(data.get("card_last4") or ""))[-4:]
 
@@ -554,14 +566,9 @@ def book_flight():
         passengers = 1
     passengers = max(1, min(passengers, 9))
 
-    try:
-        total_price = float(data.get("total") or 0)
-    except (TypeError, ValueError):
-        total_price = 0.0
-    total_price = max(0.0, min(total_price, 100_000_000))
-
     cabin = str(data.get("cabin") or "Economy").strip()[:40]
     fare = str(data.get("fare") or "Flex").strip()[:40]
+    fare_surcharge_usd = {"Lite": 0, "Flex": 70, "Business": 260, "First": 520}.get(fare, 70)
     passenger_names = _clean_passenger_names(data.get("passenger_names"))
     raw_seats = data.get("seats")
     seats = []
@@ -586,7 +593,7 @@ def book_flight():
 
         cur.execute("""
             SELECT flight_number, departure_city, arrival_city,
-                   departure_time, arrival_time, seats_available
+                   departure_time, arrival_time, seats_available, price
             FROM flights
             WHERE id = %s
             FOR UPDATE;
@@ -594,6 +601,14 @@ def book_flight():
         flight = cur.fetchone()
         if not flight:
             raise BookingError("Рейс не найден — возможно, он уже улетел", 404)
+
+        base_kzt = _price_kzt(flight[6])
+        total_price = round(
+            (base_kzt * passengers)
+            + (fare_surcharge_usd * USD_TO_KZT * passengers)
+            + (96 * USD_TO_KZT),
+            2,
+        )
 
         seats_available = int(flight[5] or 0)
         if seats_available < passengers:
@@ -1324,8 +1339,9 @@ def assistant():
             reply = _ask_ai(message, flights, history, page)
             if reply:
                 city = _find_city(message, flights)
+                ru = bool(re.search(r"[а-яА-ЯёЁ]", message))
                 return jsonify({"reply": reply, "source": "ai",
-                                "suggestions": _suggestions(message, city)})
+                                "suggestions": _suggestions(message, city, ru=ru, page=page)})
         except urllib.error.HTTPError as exc:
             ai_error = "HTTP {}".format(exc.code)
             app.logger.exception("AI assistant request failed")

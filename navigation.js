@@ -44,7 +44,8 @@
     ['NRT', 'Tokyo, Japan'], ['KIX', 'Kyoto, Japan'], ['KEF', 'Reykjavik, Iceland'], ['HAN', 'Hanoi, Vietnam'],
     ['ATH', 'Athens, Greece'], ['SIN', 'Singapore'], ['SYD', 'Sydney, Australia'],
     ['BCN', 'Barcelona, Spain'], ['RIO', 'Rio de Janeiro, Brazil'], ['AKL', 'Auckland, New Zealand'],
-    ['DXB', 'Dubai, UAE'], ['DOH', 'Doha, Qatar'], ['GRU', 'Sao Paulo, Brazil'], ['DPS', 'Bali, Indonesia']
+    ['DXB', 'Dubai, UAE'], ['DOH', 'Doha, Qatar'], ['GRU', 'Sao Paulo, Brazil'], ['DPS', 'Bali, Indonesia'],
+    ['ALA', 'Almaty, Kazakhstan'], ['SVO', 'Moscow, Russia']
   ];
   const mapLocations = {
     'New York': {code:'JFK', name:'New York, USA', lat:40.6413, lon:-73.7781},
@@ -62,7 +63,9 @@
     Reykjavik: {code:'KEF', name:'Reykjavik, Iceland', lat:63.985, lon:-22.6056},
     Hanoi: {code:'HAN', name:'Hanoi, Vietnam', lat:21.2187, lon:105.8042},
     Bali: {code:'DPS', name:'Bali, Indonesia', lat:-8.7482, lon:115.1672},
-    Athens: {code:'ATH', name:'Athens, Greece', lat:37.9364, lon:23.9445}
+    Athens: {code:'ATH', name:'Athens, Greece', lat:37.9364, lon:23.9445},
+    Almaty: {code:'ALA', name:'Almaty, Kazakhstan', lat:43.3521, lon:77.0405},
+    Moscow: {code:'SVO', name:'Moscow, Russia', lat:55.9726, lon:37.4146}
   };
   // --- Своя векторная карта ------------------------------------------------
   // Раньше карта собиралась на Leaflet: библиотека с CDN плюс тайлы
@@ -954,7 +957,7 @@
       const t=clean(el.textContent);
       if(/^(?:JFK · New York, USA|JFK · New York)$/.test(t))el.textContent=fromText;
       if(/^(?:LHR · London, UK|LHR · London)$/.test(t))el.textContent=toText;
-      if(/^\d+ (?:Adults?|Passengers?)(?:\s*[·,].*)?$/i.test(t)){
+      if(!is('enair-fleet-experience.html') && !/^fleet-/.test(page) && /^(?:[1-9]|1[0-8]) (?:Adults?|Passengers?)(?:\s*[·,].*)?$/i.test(t)){
         const total=state.adults+state.children;
         el.textContent=`${total} ${total===1?'Passenger':'Passengers'} · ${state.cabin}`;
       }

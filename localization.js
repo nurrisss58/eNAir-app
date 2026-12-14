@@ -255,6 +255,11 @@
   }
 
   function syncLanguageToProfile(code) {
+    try {
+      if (!localStorage.getItem('enairUser')) return;
+    } catch (error) {
+      return;
+    }
     fetch('/api/me', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
