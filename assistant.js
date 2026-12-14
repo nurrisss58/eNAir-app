@@ -136,7 +136,21 @@
   function bubble(text, kind) {
     const node = document.createElement('div');
     node.className = 'enair-ai-msg ' + kind;
-    node.textContent = text;
+    const content = String(text || '');
+    if (kind === 'bot' && content.includes('**')) {
+      const parts = content.split(/(\*\*[^*]+\*\*)/g);
+      parts.forEach(part => {
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          const strong = document.createElement('strong');
+          strong.textContent = part.slice(2, -2);
+          node.appendChild(strong);
+        } else if (part) {
+          node.appendChild(document.createTextNode(part));
+        }
+      });
+    } else {
+      node.textContent = content;
+    }
     log.appendChild(node);
     log.scrollTop = log.scrollHeight;
     return node;

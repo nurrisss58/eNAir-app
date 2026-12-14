@@ -353,6 +353,7 @@ def flights():
                    departure_time, arrival_time, price, seats_available, aircraft,
                    status, delay_minutes, gate, terminal
             FROM flights
+            WHERE departure_time >= CURRENT_TIMESTAMP
             ORDER BY departure_time
         """)
         rows = cur.fetchall()
@@ -765,7 +766,9 @@ def _all_flights():
         cur.execute("""
             SELECT flight_number, departure_city, arrival_city,
                    departure_time, price, seats_available
-            FROM flights ORDER BY departure_time;
+            FROM flights
+            WHERE departure_time >= CURRENT_TIMESTAMP
+            ORDER BY departure_time;
         """)
         rows = cur.fetchall()
         cur.close()
