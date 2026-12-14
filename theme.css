@@ -1,10 +1,9 @@
-/* eNAir — Aviation Typography & Restrained Night-Flight Dark Mode
- * Loaded automatically across all pages by localization.js.
+/* eNAir — Aviation Typography, Responsive Navbar Fit & Night-Flight Dark Mode
+ * Loaded automatically across all 51 pages by localization.js.
  */
 
 /* -------------------------------------------------------------------------
- * 1. Aviation Typography (Light & Dark)
- * Tabular numbers keep prices, flight codes, times, and seat IDs aligned.
+ * 1. Aviation Typography & Navbar Fit (Applies in BOTH Light & Dark Modes)
  * ------------------------------------------------------------------------- */
 [data-price-kzt],
 .price,
@@ -20,312 +19,1978 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Refined utility pill styling (replaces loud neon gradient on small controls) */
+/* Fix Figma nav-links-7 fixed 541px width so the 6th 'Help' link never collides with 'Book Now' */
+.nav-links-7,
+[class*="nav-links-"],
+.links-7 {
+  width: auto !important;
+  flex: 0 1 auto !important;
+  gap: clamp(14px, 1.45vw, 26px) !important;
+  min-width: 0;
+}
+
+/* Keep header.nav and sticky-navigation-2 completely inside 1200px-1440px laptop viewports */
+header.nav,
+.nav,
+.sticky-navigation-2,
+.navigation-2 {
+  padding-left: clamp(20px, 2.6vw, 56px) !important;
+  padding-right: clamp(20px, 2.6vw, 56px) !important;
+  gap: clamp(10px, 1.1vw, 18px) !important;
+  box-sizing: border-box;
+}
+.nav-links {
+  gap: clamp(14px, 1.45vw, 24px) !important;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.nav-actions,
+.enair-header-controls,
+.enair-auth-actions {
+  gap: 8px !important;
+  flex-shrink: 0;
+}
+.nav-actions .btn-sm {
+  padding: 0 13px;
+  height: 36px;
+  font-size: 12.5px;
+}
+
+/* Keep brand cyan->violet gradient on active language/currency pills in Light & Dark modes */
+.enair-local-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
 .enair-local-controls .enair-local-group {
-  border-color: rgba(15, 23, 42, 0.1);
-  background: rgba(255, 255, 255, 0.92);
+  border-color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
 }
+.enair-local-controls .enair-local-group button {
+  padding: 6px 8px;
+}
 .enair-local-controls .enair-local-group button.is-active {
-  background: #0f172a !important;
-  color: #f8fafc !important;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
+  background: linear-gradient(115deg, #06b6d4, #8b5cf6) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
 }
 .enair-theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 28px;
   padding: 0 !important;
   border-radius: 9px;
   color: #334155;
 }
 .enair-theme-toggle svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   display: block;
 }
 
-html,
-body {
-  transition: background-color 0.2s ease, color 0.2s ease;
+@media (max-width: 1280px) and (min-width: 901px) {
+  header.nav,
+  .nav,
+  .sticky-navigation-2,
+  .navigation-2 {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    gap: 10px !important;
+  }
+  .nav-links,
+  .nav-links-7,
+  [class*="nav-links-"] {
+    gap: 13px !important;
+    font-size: 13.5px !important;
+  }
+  .book-now-cta-18,
+  [class^="book-now-cta-"] {
+    padding: 9px 16px !important;
+    width: auto !important;
+  }
+  .enair-auth-trigger {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+  }
+}
+
+/* Fix Loyalty privilege cards fixed-height text clipping in both Light & Dark modes */
+.enair-loyalty-1 :is(.frame-31, .frame-54, .frame-78, .frame-101, .frame-40, .frame-63, .frame-86, .frame-109, .frame-42, .frame-65, .frame-88, .frame-111) {
+  height: auto !important;
+}
+.enair-miles-select {
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 /* -------------------------------------------------------------------------
- * 2. Night-Flight Dark Mode (html[data-theme="dark"])
- * Deep aviation slate (#0b1120), hairline borders, high-contrast ivory text.
+ * 2. Night-Flight Dark Mode — Shared Design System & Runtime Widgets
+ * Wrapped in @media screen so Print / PDF receipts always print black-on-white.
  * ------------------------------------------------------------------------- */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #f1f5f9;
-  --ink-2: #cbd5e1;
-  --muted: #94a3b8;
-  --line: rgba(148, 163, 184, 0.16);
-  --bg: #0b1120;
-  --soft: #172033;
-  --white: #111827;
-  --violet-soft: rgba(139, 92, 246, 0.16);
-  --cyan-soft: rgba(6, 182, 212, 0.14);
-  --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
-  --shadow-lg: 0 24px 70px rgba(2, 6, 23, 0.65);
-}
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #f1f5f9;
+    --ink-2: #cbd5e1;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+    --bg: #0b1120;
+    --soft: #182235;
+    --white: #111827;
+    --violet-soft: rgba(139, 92, 246, 0.18);
+    --cyan-soft: rgba(6, 182, 212, 0.16);
+    --shadow: 0 12px 32px rgba(2, 6, 23, 0.5);
+    --shadow-lg: 0 24px 70px rgba(2, 6, 23, 0.7);
+  }
 
-html[data-theme="dark"] body {
-  background: #0b1120 !important;
-  color: #f1f5f9;
-}
+  html[data-theme="dark"] body {
+    background: #0b1120 !important;
+    color: #f1f5f9 !important;
+  }
 
-/* Sticky & top navigation bars */
-html[data-theme="dark"] .nav,
-html[data-theme="dark"] .sticky-navigation-2,
-html[data-theme="dark"] .navigation-2,
-html[data-theme="dark"] .trip-header,
-html[data-theme="dark"] .aircraft-header {
-  background: rgba(11, 17, 32, 0.88) !important;
-  border-bottom-color: rgba(148, 163, 184, 0.14) !important;
-  backdrop-filter: blur(16px);
-}
+  html[data-theme="dark"] h1,
+  html[data-theme="dark"] h2,
+  html[data-theme="dark"] h3,
+  html[data-theme="dark"] h4 {
+    color: #f1f5f9;
+  }
 
-html[data-theme="dark"] .brand,
-html[data-theme="dark"] .enair-5,
-html[data-theme="dark"] .enair-199,
-html[data-theme="dark"] .enair-205,
-html[data-theme="dark"] .nav-links a {
-  color: #f1f5f9 !important;
-}
+  /* Inline light-mode styles embedded in HTML templates */
+  html[data-theme="dark"] [style*="color:#0f172a"],
+  html[data-theme="dark"] [style*="color: #0f172a"] {
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] [style*="color:#64748b"],
+  html[data-theme="dark"] [style*="color: #64748b"] {
+    color: #94a3b8 !important;
+  }
+  html[data-theme="dark"] [style*="border-top:1px solid #e2e8f0"],
+  html[data-theme="dark"] [style*="border-top: 1px solid #e2e8f0"] {
+    border-top-color: rgba(148, 163, 184, 0.18) !important;
+  }
 
-/* Utility controls (Language, Currency, Theme toggle) */
-html[data-theme="dark"] .enair-local-controls .enair-local-group {
-  background: rgba(17, 24, 39, 0.92);
-  border-color: rgba(148, 163, 184, 0.18);
-}
-html[data-theme="dark"] .enair-local-controls .enair-local-group button {
-  color: #94a3b8;
-}
-html[data-theme="dark"] .enair-local-controls .enair-local-group button:hover {
-  background: rgba(148, 163, 184, 0.14);
-  color: #f8fafc;
-}
-html[data-theme="dark"] .enair-local-controls .enair-local-group button.is-active {
-  background: #f1f5f9 !important;
-  color: #0b1120 !important;
-}
-html[data-theme="dark"] .enair-theme-toggle {
-  color: #e2e8f0;
-}
+  /* Navigation bars & scrolled state */
+  html[data-theme="dark"] .nav,
+  html[data-theme="dark"] .sticky-navigation-2,
+  html[data-theme="dark"] .navigation-2,
+  html[data-theme="dark"] .trip-nav,
+  html[data-theme="dark"] .aircraft-nav,
+  html[data-theme="dark"] .enrollment-nav,
+  html[data-theme="dark"] .experience-scrolled :is(.sticky-navigation-2, .navigation-2, .nav) {
+    background: rgba(11, 17, 32, 0.9) !important;
+    border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+    box-shadow: 0 8px 28px rgba(2, 6, 23, 0.45) !important;
+  }
 
-/* App & Flow pages (Account, Manage Booking, Check-in, Seats, Sign-in, Help) */
-html[data-theme="dark"] .panel,
-html[data-theme="dark"] .card,
-html[data-theme="dark"] .summary .card,
-html[data-theme="dark"] .auth-card,
-html[data-theme="dark"] .m-card,
-html[data-theme="dark"] .trip-card,
-html[data-theme="dark"] .aircraft-card {
-  background: #111827 !important;
-  border-color: rgba(148, 163, 184, 0.16) !important;
-  color: #f1f5f9;
-}
-html[data-theme="dark"] .panel.soft,
-html[data-theme="dark"] .note,
-html[data-theme="dark"] .seat-chip,
-html[data-theme="dark"] .chip {
-  background: #172033 !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
-  color: #e2e8f0;
-}
-html[data-theme="dark"] .seat {
-  background: #172033;
-  border-color: rgba(148, 163, 184, 0.22);
-  color: #e2e8f0;
-}
-html[data-theme="dark"] .seat.occupied {
-  background: #0f172a;
-  color: #475569;
-  border-color: rgba(148, 163, 184, 0.08);
-}
-html[data-theme="dark"] .seat.selected {
-  background: #f1f5f9;
-  color: #0b1120;
-  border-color: #f1f5f9;
-}
+  html[data-theme="dark"] .brand,
+  html[data-theme="dark"] .nav-links a {
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .nav-links a:hover,
+  html[data-theme="dark"] .nav-links a.is-active {
+    color: #a78bfa !important;
+  }
 
-/* Form inputs & buttons */
-html[data-theme="dark"] input,
-html[data-theme="dark"] select,
-html[data-theme="dark"] textarea {
-  background: #0f172a !important;
-  border-color: rgba(148, 163, 184, 0.24) !important;
-  color: #f8fafc !important;
-}
-html[data-theme="dark"] input::placeholder,
-html[data-theme="dark"] textarea::placeholder {
-  color: #64748b !important;
-}
+  /* Language, currency, theme & header switches */
+  html[data-theme="dark"] .enair-local-controls .enair-local-group,
+  html[data-theme="dark"] .enair-switch-group,
+  html[data-theme="dark"] .currency {
+    background: rgba(17, 24, 39, 0.94) !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .enair-local-controls .enair-local-group button,
+  html[data-theme="dark"] .enair-switch-group button {
+    color: #94a3b8;
+  }
+  html[data-theme="dark"] .enair-local-controls .enair-local-group button:hover,
+  html[data-theme="dark"] .enair-switch-group button:hover {
+    background: rgba(148, 163, 184, 0.14) !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .enair-theme-toggle {
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .menu-mobile {
+    background: #182235 !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f1f5f9 !important;
+  }
 
-/* Marketing & Figma-exported page shells */
-html[data-theme="dark"] .enair-homepage-1,
-html[data-theme="dark"] .enair-destinations-1,
-html[data-theme="dark"] .enair-fleet-experience-1,
-html[data-theme="dark"] .enair-loyalty-1,
-html[data-theme="dark"] .enair-about-contact-1,
-html[data-theme="dark"] .enair-booking-1,
-html[data-theme="dark"] .booking-search-1,
-html[data-theme="dark"] .booking-select-fare-1,
-html[data-theme="dark"] .booking-passengers-1,
-html[data-theme="dark"] .booking-payment-1,
-html[data-theme="dark"] .map-section-home-89,
-html[data-theme="dark"] .why-enair-section-56 {
-  background: #0b1120 !important;
-  border-color: rgba(148, 163, 184, 0.12) !important;
-}
+  /* Shared buttons (fixes white-on-white .btn-dark & .btn-ghost!) */
+  html[data-theme="dark"] .btn-dark,
+  html[data-theme="dark"] .enair-auth-trigger {
+    background: #1e293b !important;
+    border: 1px solid rgba(148, 163, 184, 0.3) !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .btn-dark:hover,
+  html[data-theme="dark"] .enair-auth-trigger:hover {
+    background: #283548 !important;
+  }
+  html[data-theme="dark"] .btn-ghost,
+  html[data-theme="dark"] .enair-auth-logout {
+    background: #162033 !important;
+    border: 1px solid rgba(148, 163, 184, 0.24) !important;
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .btn-ghost:hover,
+  html[data-theme="dark"] .enair-auth-logout:hover {
+    background: #1e293b !important;
+    border-color: rgba(148, 163, 184, 0.38) !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .btn-soft {
+    background: rgba(139, 92, 246, 0.2) !important;
+    color: #ddd6fe !important;
+  }
 
-/* Hero search bar & elevated white cards on marketing pages */
-html[data-theme="dark"] .search-bar-container-26,
-html[data-theme="dark"] .frame-61,
-html[data-theme="dark"] .frame-68,
-html[data-theme="dark"] .frame-75,
-html[data-theme="dark"] .frame-82,
-html[data-theme="dark"] .frame-32,
-html[data-theme="dark"] .frame-49,
-html[data-theme="dark"] .frame-66,
-html[data-theme="dark"] .frame-130,
-html[data-theme="dark"] .frame-144,
-html[data-theme="dark"] .frame-158,
-html[data-theme="dark"] .frame-172,
-html[data-theme="dark"] .home-destination-card,
-html[data-theme="dark"] [class^="flight-option-"],
-html[data-theme="dark"] .frame-39 .explore-47,
-html[data-theme="dark"] .frame-40,
-html[data-theme="dark"] .frame-86,
-html[data-theme="dark"] .frame-109,
-html[data-theme="dark"] .frame-63,
-html[data-theme="dark"] .enair-modal {
-  background: #111827 !important;
-  border-color: rgba(148, 163, 184, 0.16) !important;
-  color: #f1f5f9 !important;
-}
+  /* Shared enair-app.css & enair-flow.css surfaces */
+  html[data-theme="dark"] .panel,
+  html[data-theme="dark"] .card,
+  html[data-theme="dark"] .ticket,
+  html[data-theme="dark"] .pass,
+  html[data-theme="dark"] .m-pass,
+  html[data-theme="dark"] .m-card,
+  html[data-theme="dark"] .chat,
+  html[data-theme="dark"] .tile,
+  html[data-theme="dark"] .account-nav,
+  html[data-theme="dark"] .saved-card,
+  html[data-theme="dark"] .date-card,
+  html[data-theme="dark"] .option,
+  html[data-theme="dark"] .bag-row,
+  html[data-theme="dark"] .ref {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    color: #f1f5f9;
+  }
+  html[data-theme="dark"] .panel.soft,
+  html[data-theme="dark"] .ticket-stub,
+  html[data-theme="dark"] .trip-stub,
+  html[data-theme="dark"] .pass-stub,
+  html[data-theme="dark"] .m-pass .stub,
+  html[data-theme="dark"] .chat-body,
+  html[data-theme="dark"] .saved-card.is-default {
+    background: #162033 !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+  }
+  html[data-theme="dark"] .panel.dark {
+    background: #172033 !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .add-card {
+    background: rgba(139, 92, 246, 0.12) !important;
+    border-color: rgba(167, 139, 250, 0.4) !important;
+    color: #c4b5fd !important;
+  }
+  html[data-theme="dark"] .option.is-active {
+    background: rgba(139, 92, 246, 0.16) !important;
+    border-color: #8b5cf6 !important;
+  }
+  html[data-theme="dark"] .option .delta,
+  html[data-theme="dark"] .check-line a,
+  html[data-theme="dark"] .check a,
+  html[data-theme="dark"] .link,
+  html[data-theme="dark"] .side-nav a.is-on,
+  html[data-theme="dark"] .account-nav a.is-active {
+    color: #c4b5fd !important;
+  }
+  html[data-theme="dark"] .date-card.is-active,
+  html[data-theme="dark"] .filters button.is-active,
+  html[data-theme="dark"] .bubble.me,
+  html[data-theme="dark"] .flow-step.now i {
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .filters button,
+  html[data-theme="dark"] .chat-quick button,
+  html[data-theme="dark"] .chip {
+    background: #162033 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .chip.is-on {
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .flow-step i,
+  html[data-theme="dark"] .tl-step i,
+  html[data-theme="dark"] .progress-line,
+  html[data-theme="dark"] .flow-step span.line,
+  html[data-theme="dark"] .timeline::before {
+    background: #1e293b !important;
+    color: #94a3b8;
+  }
+  html[data-theme="dark"] .flow-step.done i,
+  html[data-theme="dark"] .tl-step.done i {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+  }
 
-/* Marketing headings & primary ink text in dark mode */
-html[data-theme="dark"] .fly-beyond-boundaries-24,
-html[data-theme="dark"] .why-choose-enair-59,
-html[data-theme="dark"] .explore-our-global-network-93,
-html[data-theme="dark"] .popular-destinations-121,
-html[data-theme="dark"] .our-hydrogen-hybrid-fleet-30,
-html[data-theme="dark"] .the-cabins-rest-restoration-86,
-html[data-theme="dark"] .curated-travel-inspiration-167,
-html[data-theme="dark"] .enair-a350neo-h2-36,
-html[data-theme="dark"] .enair-787-dreamliner-e-53,
-html[data-theme="dark"] .enair-a380-superjumbo-x-70,
-html[data-theme="dark"] .ai-powered-routes-66,
-html[data-theme="dark"] .zero-emission-fleet-73,
-html[data-theme="dark"] .seamless-digital-journey-80,
-html[data-theme="dark"] .global-lounge-network-87,
-html[data-theme="dark"] .new-york-jfk-32,
-html[data-theme="dark"] .london-lhr-39,
-html[data-theme="dark"] [class~="28-mar-2026-46"],
-html[data-theme="dark"] [class~="2-adults-economy-53"],
-html[data-theme="dark"] [class~="8-200-nm-42"],
-html[data-theme="dark"] [class~="310-passengers-45"],
-html[data-theme="dark"] [class~="7-400-nm-59"],
-html[data-theme="dark"] [class~="260-passengers-62"],
-html[data-theme="dark"] [class~="8-500-nm-76"],
-html[data-theme="dark"] [class~="480-passengers-79"],
-html[data-theme="dark"] .key-privileges-87,
-html[data-theme="dark"] .key-privileges-110,
-html[data-theme="dark"] .paris-134,
-html[data-theme="dark"] .bali-148,
-html[data-theme="dark"] .reykjavik-162,
-html[data-theme="dark"] .cape-town-176,
-html[data-theme="dark"] .home-destination-city,
-html[data-theme="dark"] .value-50,
-html[data-theme="dark"] .value-53,
-html[data-theme="dark"] .value-56,
-html[data-theme="dark"] .value-59,
-html[data-theme="dark"] .cabin-46 {
-  color: #f1f5f9 !important;
-}
+  /* Badges, notes & alerts */
+  html[data-theme="dark"] .badge-violet,
+  html[data-theme="dark"] .step.is-done .n,
+  html[data-theme="dark"] .seat-chip,
+  html[data-theme="dark"] .cat-ico {
+    background: rgba(139, 92, 246, 0.2) !important;
+    color: #ddd6fe !important;
+  }
+  html[data-theme="dark"] .badge-cyan,
+  html[data-theme="dark"] .note {
+    background: rgba(6, 182, 212, 0.16) !important;
+    color: #67e8f9 !important;
+    border-color: rgba(6, 182, 212, 0.26) !important;
+  }
+  html[data-theme="dark"] .badge-green,
+  html[data-theme="dark"] .alert.ok {
+    background: rgba(16, 185, 129, 0.16) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+    color: #6ee7b7 !important;
+  }
+  html[data-theme="dark"] .badge-amber,
+  html[data-theme="dark"] .alert.warn {
+    background: rgba(245, 158, 11, 0.16) !important;
+    border-color: rgba(245, 158, 11, 0.3) !important;
+    color: #fcd34d !important;
+  }
+  html[data-theme="dark"] .alert.err {
+    background: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.32) !important;
+    color: #fca5a5 !important;
+  }
 
-/* Muted body copy in dark mode */
-html[data-theme="dark"] .redefining-air-travel-throug-25,
-html[data-theme="dark"] .our-neural-scheduling-engine-67,
-html[data-theme="dark"] .we-utilize-next-generation-h-74,
-html[data-theme="dark"] .no-check-in-desks-no-lines-b-81,
-html[data-theme="dark"] .access-glassmorphic-premium--88,
-html[data-theme="dark"] .ultra-long-range-pioneer-uti-38,
-html[data-theme="dark"] .enhanced-with-ultra-quiet-el-55,
-html[data-theme="dark"] .the-pinnacle-of-our-fleet-fe-72,
-html[data-theme="dark"] .redefining-next-generation-a-200,
-html[data-theme="dark"] .redefining-next-generation-a-206,
-html[data-theme="dark"] .from-28,
-html[data-theme="dark"] .to-35,
-html[data-theme="dark"] .departure-42,
-html[data-theme="dark"] .passengers-49,
-html[data-theme="dark"] .range-41,
-html[data-theme="dark"] .capacity-44,
-html[data-theme="dark"] .range-58,
-html[data-theme="dark"] .capacity-61,
-html[data-theme="dark"] .range-75,
-html[data-theme="dark"] .capacity-78 {
-  color: #94a3b8 !important;
-}
+  /* Inputs, selects, textareas & toggles */
+  html[data-theme="dark"] .input,
+  html[data-theme="dark"] .enair-value-input,
+  html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+  html[data-theme="dark"] select,
+  html[data-theme="dark"] textarea {
+    background: #0f172a !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] input::placeholder,
+  html[data-theme="dark"] textarea::placeholder {
+    color: #64748b !important;
+  }
+  html[data-theme="dark"] .experience-password button {
+    background: #1e293b !important;
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .toggle,
+  html[data-theme="dark"] .switch span {
+    background: #334155 !important;
+  }
+  html[data-theme="dark"] .toggle.is-on,
+  html[data-theme="dark"] .switch input:checked + span {
+    background: #8b5cf6 !important;
+  }
 
-/* Primary search button contrast in dark mode */
-html[data-theme="dark"] .search-action-54 {
-  background: #f1f5f9 !important;
-}
-html[data-theme="dark"] .search-action-54 .search-55 {
-  color: #0b1120 !important;
-}
+  /* Seat map */
+  html[data-theme="dark"] .seat {
+    background: #162033 !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .seat.premium {
+    background: rgba(139, 92, 246, 0.15) !important;
+    border-color: rgba(167, 139, 250, 0.45) !important;
+    color: #ddd6fe !important;
+  }
+  html[data-theme="dark"] .seat.occupied {
+    background: #0d1424 !important;
+    border-color: rgba(148, 163, 184, 0.08) !important;
+    color: #475569 !important;
+  }
+  html[data-theme="dark"] .seat.selected,
+  html[data-theme="dark"] .seat.premium.selected {
+    background: linear-gradient(135deg, #06b6d4, #8b5cf6) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .seat-num {
+    color: #64748b !important;
+  }
 
-/* Footers */
-html[data-theme="dark"] .footer-199,
-html[data-theme="dark"] .footer-193,
-html[data-theme="dark"] footer {
-  background: #080d1a !important;
-  border-top-color: rgba(148, 163, 184, 0.14) !important;
-  color: #cbd5e1 !important;
-}
-html[data-theme="dark"] .footer-199 a,
-html[data-theme="dark"] .footer-193 a,
-html[data-theme="dark"] footer a {
-  color: #94a3b8 !important;
-}
-html[data-theme="dark"] .footer-199 a:hover,
-html[data-theme="dark"] .footer-193 a:hover,
-html[data-theme="dark"] footer a:hover {
-  color: #f8fafc !important;
-}
+  /* QR & Barcodes: keep QR scannable white box with dark pixels, lighten linear barcode bars */
+  html[data-theme="dark"] .qr,
+  html[data-theme="dark"] .conf-qr {
+    background: #ffffff !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+  }
+  html[data-theme="dark"] .qr i,
+  html[data-theme="dark"] .conf-qr i {
+    background: #0f172a !important;
+  }
+  html[data-theme="dark"] .qr i.off,
+  html[data-theme="dark"] .conf-qr i.off {
+    background: transparent !important;
+  }
+  html[data-theme="dark"] .barcode i {
+    background: #e2e8f0 !important;
+  }
 
-/* AI Assistant widget in dark mode */
-html[data-theme="dark"] .enair-ai-panel {
-  background: #111827 !important;
-  border-color: rgba(148, 163, 184, 0.2) !important;
-  color: #f1f5f9 !important;
-}
-html[data-theme="dark"] .enair-ai-msg.bot {
-  background: #172033 !important;
-  color: #f1f5f9 !important;
-}
-html[data-theme="dark"] .enair-ai-chip {
-  background: #172033 !important;
-  border-color: rgba(148, 163, 184, 0.22) !important;
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] .enair-ai-chip:hover {
-  background: #1e293b !important;
-}
+  /* Mobile app shells */
+  html[data-theme="dark"] .mobile-view,
+  html[data-theme="dark"] .m-page,
+  html[data-theme="dark"] .m-filters {
+    background: #0b1120 !important;
+  }
+  html[data-theme="dark"] .m-top,
+  html[data-theme="dark"] .m-bottom,
+  html[data-theme="dark"] .m-bar,
+  html[data-theme="dark"] .experience-mobile-bar {
+    background: rgba(15, 23, 42, 0.94) !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .m-route,
+  html[data-theme="dark"] .m-dates,
+  html[data-theme="dark"] .m-date,
+  html[data-theme="dark"] .m-back,
+  html[data-theme="dark"] .mobile-view .m-top .menu {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .m-date.is-on {
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #ffffff !important;
+  }
 
-/* Preserve white pills on photo cards so they stay legible */
-html[data-theme="dark"] .frame-173,
-html[data-theme="dark"] .frame-181,
-html[data-theme="dark"] .frame-189 {
-  background: rgba(15, 23, 42, 0.86) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-html[data-theme="dark"] .explore-curated-plan-174,
-html[data-theme="dark"] .explore-curated-plan-182,
-html[data-theme="dark"] .explore-curated-plan-190 {
-  color: #f8fafc !important;
+  /* Footers */
+  html[data-theme="dark"] .footer,
+  html[data-theme="dark"] footer {
+    background: #080d1a !important;
+    border-top-color: rgba(148, 163, 184, 0.16) !important;
+    color: #94a3b8 !important;
+  }
+
+  /* experience.css shared rules (Hero photo dark cockpit tint, search results, stepper, fares) */
+  html[data-theme="dark"] .hero-section-20 {
+    background-image: linear-gradient(180deg, rgba(11, 17, 32, 0.82) 0%, rgba(11, 17, 32, 0.62) 58%, #0b1120 100%), url("images/2c0e2f3a5230af3a420c346a0d8fc31223b5e3c1.jpg") !important;
+  }
+  html[data-theme="dark"] .mobile-homepage-1 .hero-9 {
+    background: linear-gradient(180deg, rgba(11, 17, 32, 0.82), rgba(11, 17, 32, 0.68)), url("images/2c0e2f3a5230af3a420c346a0d8fc31223b5e3c1.jpg") center / cover no-repeat !important;
+  }
+  html[data-theme="dark"] .tag-22 {
+    background: rgba(15, 23, 42, 0.78) !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+  }
+  html[data-theme="dark"] .welcome-to-next-gen-aviation-23 {
+    color: #c4b5fd !important;
+  }
+  html[data-theme="dark"] .search-bar-container-26 {
+    background: rgba(17, 24, 39, 0.94) !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    box-shadow: 0 24px 64px rgba(2, 6, 23, 0.65) !important;
+  }
+  html[data-theme="dark"] .search-bar-container-26 > div:not([class^="line-"]):not(.search-action-54):hover {
+    background: rgba(148, 163, 184, 0.1) !important;
+  }
+  html[data-theme="dark"] .experience-shortcuts a {
+    background: rgba(15, 23, 42, 0.82) !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .experience-shortcuts a:hover {
+    background: #1e293b !important;
+    color: #ffffff !important;
+  }
+
+  /* Booking Search inline & experience.css flight rows */
+  html[data-theme="dark"] .trip-type-41 {
+    background: #0f172a !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+  }
+  html[data-theme="dark"] .trip-type-41 > div > div {
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .trip-type-41 > div.is-active > div {
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .experience-results-meta {
+    color: #94a3b8 !important;
+  }
+  html[data-theme="dark"] .experience-results-meta strong {
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .results-60 > [class^="flight-option-"] {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.4) !important;
+  }
+  html[data-theme="dark"] .results-60 > [class^="flight-option-"] > [class^="price-"] {
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .results-60 > [class^="flight-option-"] > [class^="price-"]::after {
+    color: #94a3b8 !important;
+  }
+  html[data-theme="dark"] .experience-flight-info {
+    color: #c4b5fd !important;
+  }
+  html[data-theme="dark"] .results-60 > [role="status"].experience-empty {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .results-60 > .enair-grid .enair-choice,
+  html[data-theme="dark"] .experience-sort select {
+    background: #162033 !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .results-60 > .enair-grid .enair-choice:hover {
+    background: #1e293b !important;
+    border-color: #a78bfa !important;
+  }
+  html[data-theme="dark"] .experience-skeleton {
+    background: linear-gradient(100deg, #111827 30%, #1e293b 45%, #111827 60%) !important;
+    background-size: 220% 100% !important;
+  }
+
+  /* Booking progress stepper & Fare tiers */
+  html[data-theme="dark"] .experience-progress .experience-step-num {
+    background: #162033 !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #94a3b8 !important;
+  }
+  html[data-theme="dark"] .experience-progress .experience-step-line {
+    background: rgba(148, 163, 184, 0.2) !important;
+  }
+  html[data-theme="dark"] .experience-progress > a.is-done {
+    color: #38bdf8 !important;
+  }
+  html[data-theme="dark"] .experience-progress > a.is-done .experience-step-num {
+    background: rgba(6, 182, 212, 0.16) !important;
+    border-color: rgba(56, 189, 248, 0.4) !important;
+    color: #38bdf8 !important;
+  }
+  html[data-theme="dark"] .experience-progress [aria-current="step"] {
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .experience-progress [aria-current="step"] .experience-step-num {
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .experience-fare .fare-tiers-46 > div {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.18) !important;
+  }
+  html[data-theme="dark"] .experience-fare .fare-tiers-46 > div::before {
+    background: #0f172a !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+  }
+  html[data-theme="dark"] .experience-fare .fare-tiers-46 > div[aria-pressed="true"] {
+    background: linear-gradient(155deg, rgba(139, 92, 246, 0.16), #111827) !important;
+    border-color: #8b5cf6 !important;
+  }
+  html[data-theme="dark"] .experience-fare .fare-tiers-46 > div > div[class^="button-"] {
+    background: #1e293b !important;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+  }
+  html[data-theme="dark"] .experience-fare .fare-tiers-46 > div[aria-pressed="true"] > div[class^="button-"] {
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+  }
+  html[data-theme="dark"] .booking-payment-1 .card-69 {
+    background: linear-gradient(145deg, #162033, #111827) !important;
+    border-color: rgba(139, 92, 246, 0.3) !important;
+  }
+  html[data-theme="dark"] .booking-payment-1 .card-69 > [class^="line-item-"],
+  html[data-theme="dark"] .experience-seat-line {
+    border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+  }
+  html[data-theme="dark"] .booking-payment-1 .card-69 > .total-81 > [class^="label-"] {
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] [data-price-included="true"] {
+    color: #38bdf8 !important;
+  }
+
+  /* Modals, Auth dialog, Vector world map & Leaflet controls (navigation.js) */
+  html[data-theme="dark"] .enair-auth-dialog,
+  html[data-theme="dark"] .enair-modal,
+  html[data-theme="dark"] .enair-receipt-card {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .enair-auth-close,
+  html[data-theme="dark"] .enair-auth-tabs {
+    background: #182235 !important;
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .enair-auth-tab[aria-selected="true"] {
+    background: #25324d !important;
+    color: #f8fafc !important;
+  }
+  html[data-theme="dark"] .enair-auth-field,
+  html[data-theme="dark"] .enair-auth-email {
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .enair-vector-map {
+    background-color: #0d1729 !important;
+  }
+  html[data-theme="dark"] .enair-map-ocean {
+    fill: #0d1729 !important;
+  }
+  html[data-theme="dark"] .enair-map-graticule line {
+    stroke: rgba(148, 163, 184, 0.14) !important;
+  }
+  html[data-theme="dark"] .enair-map-land {
+    fill: #1b2a42 !important;
+    stroke: #2c4263 !important;
+  }
+  html[data-theme="dark"] .enair-map-hub .hub-dot {
+    fill: #0f172a !important;
+    stroke: #22d3ee !important;
+  }
+  html[data-theme="dark"] .enair-map-hub .hub-label {
+    fill: #f1f5f9 !important;
+    stroke: #0b1120 !important;
+  }
+  html[data-theme="dark"] .enair-map-zoom button,
+  html[data-theme="dark"] .enair-map-layers,
+  html[data-theme="dark"] .enair-map-picker {
+    background: rgba(15, 23, 42, 0.88) !important;
+    border-color: rgba(148, 163, 184, 0.24) !important;
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .enair-map-layers button {
+    color: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .enair-map-layers button:hover {
+    background: rgba(148, 163, 184, 0.14) !important;
+    color: #ffffff !important;
+  }
+  html[data-theme="dark"] .enair-map-city,
+  html[data-theme="dark"] .enair-destination-map-city {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border-color: rgba(148, 163, 184, 0.25) !important;
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .leaflet-popup-content-wrapper,
+  html[data-theme="dark"] .leaflet-popup-tip {
+    background: #111827 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  html[data-theme="dark"] .enair-map-popup strong {
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .enair-map-popup span {
+    color: #94a3b8 !important;
+  }
+  html[data-theme="dark"] .enair-map-popup small {
+    color: #38bdf8 !important;
+  }
+  html[data-theme="dark"] .leaflet-bar a {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.22) !important;
+    color: #e2e8f0 !important;
+  }
+
+  /* AI Assistant widget (assistant.js) */
+  html[data-theme="dark"] .enair-ai-panel,
+  html[data-theme="dark"] .enair-ai-form {
+    background: #111827 !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .enair-ai-head {
+    border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+  }
+  html[data-theme="dark"] .enair-ai-title {
+    color: #f1f5f9 !important;
+  }
+  html[data-theme="dark"] .enair-ai-sub {
+    color: #94a3b8 !important;
+  }
+  html[data-theme="dark"] .enair-ai-close {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .enair-ai-log,
+  html[data-theme="dark"] .enair-ai-chips {
+    background: #0d1424 !important;
+  }
+  html[data-theme="dark"] .enair-ai-msg.bot,
+  html[data-theme="dark"] .enair-ai-chip {
+    background: #172033 !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+    color: #e2e8f0 !important;
+  }
+  html[data-theme="dark"] .enair-ai-msg.user,
+  html[data-theme="dark"] .enair-ai-send {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+  }
+
+  /* Final visual polish: SVG dark fills, world map raster fallback, seat legend swatches */
+  html[data-theme="dark"] [class*="social-icons-"] svg path[fill="#0f172a"],
+  html[data-theme="dark"] [class*="arrow-left-"] svg path[fill="#0f172a"],
+  html[data-theme="dark"] [class*="arrow-right-"] svg path[fill="#0f172a"] {
+    fill: #cbd5e1 !important;
+  }
+  html[data-theme="dark"] .world-map-outline-97 {
+    filter: invert(0.91) hue-rotate(185deg) saturate(0.85) brightness(0.88);
+  }
+  html[data-theme="dark"] .styled-map-96,
+  html[data-theme="dark"] .map-illustration-95 {
+    background: #0d1729 !important;
+    border-color: rgba(148, 163, 184, 0.2) !important;
+  }
+  html[data-theme="dark"] .legend i[style*="background:#fff"],
+  html[data-theme="dark"] .legend i[style*="background: #fff"] {
+    background: #162033 !important;
+    border-color: rgba(148, 163, 184, 0.32) !important;
+  }
+  html[data-theme="dark"] .legend i[style*="background:#faf5ff"],
+  html[data-theme="dark"] .legend i[style*="background: #faf5ff"] {
+    background: rgba(139, 92, 246, 0.22) !important;
+    border-color: rgba(167, 139, 250, 0.5) !important;
+  }
+  html[data-theme="dark"] .legend i[style*="background:var(--soft)"] {
+    background: #0d1424 !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  }
+
+
+  /* --- Auto-mapped page scope: aircraft-detail.css (.aircraft-page) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; color: #f1f5f9 !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-nav { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-brand { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-nav nav a { color: #cbd5e1 !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-nav button, html[data-theme="dark"] .aircraft-page .aircraft-cta button { background: rgba(11, 17, 32, 0.9) !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-hero>span { border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-back { color: #94a3b8 !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-stats article, html[data-theme="dark"] .aircraft-page .aircraft-cabins article { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-stats span { color: #94a3b8 !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-cabins p, html[data-theme="dark"] .aircraft-page .aircraft-cta p { color: #94a3b8 !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-cta { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .aircraft-page .aircraft-footer { border-top-color: rgba(148, 163, 184, 0.18) !important; color: #94a3b8 !important; }
+
+  /* --- Auto-mapped page scope: booking-passengers.css (.booking-passengers-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-passengers-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .wordmark-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .link-8 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .link-10 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .link-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .link-12 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .header-15 { background-color: #111827 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .title-17 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-22 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-27 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-32 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .connector-33 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-passengers-1 .number-35 { background-color: #182235 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-36 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-37 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .trip-summary-39 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .flight-41 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .details-42 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .tier-44 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .card-48 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .title-49 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-51 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-52 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-53 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-54 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-55 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-56 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-57 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-58 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-59 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-61 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-62 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-63 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-64 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-65 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-66 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-67 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-68 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-69 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .card-70 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .title-71 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-73 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-74 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-75 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-76 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-77 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-78 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-79 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-80 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-81 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-83 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-84 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-85 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-86 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-87 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-88 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-89 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-90 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-91 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .card-93 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .title-94 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-95 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-96 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-97 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-98 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-99 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-100 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .field-101 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-passengers-1 .label-102 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-passengers-1 .value-103 { color: #f1f5f9 !important; }
+
+  /* --- Auto-mapped page scope: booking-payment.css (.booking-payment-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-payment-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-payment-1 .navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .wordmark-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .link-8 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .link-10 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .link-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .link-12 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .header-15 { background-color: #111827 !important; }
+  html[data-theme="dark"] .booking-payment-1 .title-17 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-22 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-27 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-32 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-37 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .trip-summary-39 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .flight-41 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .details-42 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .tier-44 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .card-48 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .title-50 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .field-52 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-53 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .value-54 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .field-55 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-56 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .value-57 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .field-59 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-60 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .value-61 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .field-62 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-63 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .value-64 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .field-65 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-66 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .value-67 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .card-69 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-payment-1 .title-70 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-72 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .amount-73 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-75 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .amount-76 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-78 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-payment-1 .amount-79 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .divider-80 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-payment-1 .label-82 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-payment-1 .terms-86 { color: #94a3b8 !important; }
+
+  /* --- Auto-mapped page scope: booking-search.css (.booking-search-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-search-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-search-1 .navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-search-1 .wordmark-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .link-8 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .link-10 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .link-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .link-12 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .header-15 { background-color: #111827 !important; }
+  html[data-theme="dark"] .booking-search-1 .title-17 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .label-22 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .connector-23 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-search-1 .number-25 { background-color: #182235 !important; }
+  html[data-theme="dark"] .booking-search-1 .value-26 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .label-27 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .connector-28 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-search-1 .number-30 { background-color: #182235 !important; }
+  html[data-theme="dark"] .booking-search-1 .value-31 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .label-32 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .connector-33 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-search-1 .number-35 { background-color: #182235 !important; }
+  html[data-theme="dark"] .booking-search-1 .value-36 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .label-37 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .search-form-39 { background-color: #182235 !important; }
+  html[data-theme="dark"] .booking-search-1 .trip-type-41 { background-color: #111827 !important; }
+  html[data-theme="dark"] .booking-search-1 .label-45 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .field-48 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-search-1 .label-49 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .value-50 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .field-51 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-search-1 .label-52 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .value-53 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .field-54 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-search-1 .label-55 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .value-56 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .field-57 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-search-1 .label-58 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .value-59 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .heading-61 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .flight-option-62 { background-color: #111827 !important; }
+  html[data-theme="dark"] .booking-search-1 .number-68 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .aircraft-69 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .departure-70 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .time-72 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .arrival-74 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .price-75 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .flight-option-78 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-search-1 .number-84 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .aircraft-85 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .departure-86 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .time-88 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .arrival-90 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .price-91 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .button-92 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .booking-search-1 .flight-option-94 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-search-1 .number-100 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .aircraft-101 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .departure-102 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .time-104 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-search-1 .arrival-106 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .price-107 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-search-1 .button-108 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+
+  /* --- Auto-mapped page scope: booking-select-fare.css (.booking-select-fare-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .wordmark-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .link-8 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .link-10 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .link-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .link-12 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .header-15 { background-color: #111827 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .title-17 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .label-22 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .label-27 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .connector-28 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .number-30 { background-color: #182235 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .value-31 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .label-32 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .connector-33 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .number-35 { background-color: #182235 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .value-36 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .label-37 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .trip-summary-39 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .flight-41 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .details-42 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .tier-44 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .card-47 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .title-48 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .divider-50 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-51 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-52 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-53 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .button-54 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .booking-select-fare-1 .card-56 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .title-57 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .divider-59 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-60 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-61 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-62 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .button-63 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .booking-select-fare-1 .card-65 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .title-66 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .divider-68 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-69 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-70 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .benefit-71 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .booking-select-fare-1 .button-72 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+
+  /* --- Auto-mapped page scope: curated-trips.css (.trip-page) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; color: #f1f5f9 !important; }
+  html[data-theme="dark"] .trip-page .trip-nav { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .trip-page .trip-brand { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .trip-page .trip-nav-links a, html[data-theme="dark"] .trip-page .trip-back { color: #cbd5e1 !important; }
+  html[data-theme="dark"] .trip-page .trip-stat { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; }
+  html[data-theme="dark"] .trip-page .trip-stat span { color: #94a3b8 !important; }
+  html[data-theme="dark"] .trip-page .trip-day { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; }
+  html[data-theme="dark"] .trip-page .trip-day span { color: #38bdf8 !important; }
+  html[data-theme="dark"] .trip-page .trip-day p { color: #94a3b8 !important; }
+  html[data-theme="dark"] .trip-page .trip-cta { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .trip-page .trip-footer { color: #94a3b8 !important; }
+
+  /* --- Auto-mapped page scope: enair-about-contact.css (.enair-about-contact-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .tag-4 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .the-flight-path-of-innovatio-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-13 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .founding-vision-16 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .a-group-of-aerospace-veteran-17 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-18 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .hydrogen-fleet-launch-21 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .our-first-pressurized-hydrog-22 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-23 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .global-hub-network-26 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .we-expand-direct-routing-to--27 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .our-leadership-team-31 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-33 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .dr-aris-vance-36 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .former-aerospace-engineering-38 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-39 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .siddharth-mehta-42 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .logistics-specialist-managin-44 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-45 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .elena-rostova-48 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .neural-systems-engineer-desi-50 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-51 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .marcus-dupont-54 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .luxury-resort-architect-desi-56 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .our-values-57 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .the-pillars-of-enair-60 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-62 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .continuous-innovation-66 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .aerodynamics-engine-technolo-67 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-68 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .zero-carbon-mandate-72 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .every-flight-resource-and-gr-73 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-74 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .physical-restoration-78 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .long-journeys-should-leave-p-79 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-80 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .universal-connection-84 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .bridging-continents-graceful-85 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .we-are-here-to-assist-90 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .have-questions-about-our-hyd-91 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-93 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .call-us-globally-94 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 [class~="1-800-555-0199-95"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .available-24-7-for-diamond-p-96 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-97 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .email-concierge-98 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .concierge-enair-aero-99 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .average-reply-under-12-minut-100 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-101 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .our-aerospace-hq-102 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 [class~="100-innovation-way-london-uk-103"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .glass-center-office-room-12-104 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-105 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .send-message-106 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .full-name-109 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-110 { border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .enter-name-111 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .email-address-113 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-114 { border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .enter-email-115 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .subject-117 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-118 { border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .corporate-alliances-119 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .message-122 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-123 { border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .briefly-detail-your-inquiry-124 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .footer-127 { background-color: #080d1a !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .enair-133 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .redefining-next-generation-a-134 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-136 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-138 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-140 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .frame-142 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .company-145 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .about-us-147 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .fleet-details-148 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .sustainability-149 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .careers-150 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .pressroom-151 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .travel-options-153 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .destinations-155 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .corporate-travel-156 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .global-lounge-network-157 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .loyalty-programs-158 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .partner-flights-159 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .support-161 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .help-center-163 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .baggage-claim-164 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .flight-status-165 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .refund-policies-166 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .accessible-travel-167 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .connect-169 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .contact-support-171 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .corporate-offices-172 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .affiliate-inquiries-173 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .strategic-alliances-174 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .developer-api-175 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .divider-177 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-about-contact-1 [class~="2026-enair-technologies-inc--179"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .privacy-policy-181 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .terms-of-use-182 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .regulatory-filings-183 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .sticky-navigation-184 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .enair-188 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .destinations-191 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .book-flights-193 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .our-fleet-195 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .loyalty-197 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .contact-input, html[data-theme="dark"] .enair-about-contact-1 .contact-select, html[data-theme="dark"] .enair-about-contact-1 .contact-textarea { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-about-contact-1 .contact-form-status { color: #38bdf8 !important; }
+
+  /* --- Auto-mapped page scope: enair-booking.css (.enair-booking-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-booking-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-booking-1 .sticky-navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .destinations-9 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .our-fleet-14 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .loyalty-16 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .about-enair-18 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .booking-hero-21 { background-color: #111827 !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .book-your-next-journey-24 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .search-flights-30 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .connector-31 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-34 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="02-35"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .select-fare-36 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .connector-37 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-40 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="03-41"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .passengers-42 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .connector-43 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-46 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="04-47"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .payment-48 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .form-panel-49 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-51 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .one-way-55 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .economy-58 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .premium-60 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-61 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-booking-1 .first-64 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-66 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .origin-67 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .jfk-new-york-usa-68 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-69 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-72 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .destination-73 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .lhr-london-uk-74 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-75 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .departure-date-76 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .fri-28-mar-2026-77 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-78 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .return-date-79 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .fri-04-apr-2026-80 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .available-outbound-flights-83 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .sorted-by-lowest-duration-84 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-85 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-card { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-details h3 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-details p { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-details p:first-of-type { color: #cbd5e1 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-seats { color: #38bdf8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-soldout .enair-db-flight-seats { color: #fca5a5 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-soldout .enair-db-flight-select { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-price { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-select { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-empty, html[data-theme="dark"] .enair-booking-1 .enair-db-flight-error { background-color: #111827 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-empty { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-db-flight-error { color: #fca5a5 !important; }
+  html[data-theme="dark"] .enair-booking-1 .en-102-91 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .a350-h2-hydrogen-92 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="08-15-am-95"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .jfk-new-york-96 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="7h-15m-98"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="20-30-pm-108"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .lhr-london-109 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .total-fare-112 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="499-113"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-116 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .en-108-122 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .a350-h2-hydrogen-123 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="11-30-am-126"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .jfk-new-york-127 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="7h-15m-129"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="23-45-pm-139"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .lhr-london-140 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .total-fare-143 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="520-144"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-145 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .frame-147 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .en-214-153 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .b787-e1-bio-electric-154 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="15-00-pm-157"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .jfk-new-york-158 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="7h-20m-160"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="03-20-am-170"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .lhr-london-171 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .total-fare-174 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="480-175"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-176 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .frame-178 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .en-301-184 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .a350-h2-hydrogen-185 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="20-00-pm-188"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .jfk-new-york-189 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="7h-15m-191"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="08-15-am-201"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .lhr-london-202 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .total-fare-205 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="650-206"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-207 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .fare-comparison-209 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .choose-your-fare-tier-212 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-214 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .economy-lite-216 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .divider-218 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .carry-on-baggage-8kg-223 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .standard-seating-selection-227 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .eco-friendly-onboard-snacks-231 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .delayed-refund-capability-ch-235 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-236 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .frame-238 { background-color: #182235 !important; background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .economy-flex-240 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .divider-242 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .cabin-baggage-12kg-1-checked-247 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .advanced-seat-selection-251 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .fresh-curated-bio-meals-255 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .unlimited-date-adjustments-w-259 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-262 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .business-sanctuary-264 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .divider-266 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="2-checked-bags-express-prior-271"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .full-lie-flat-private-pod-sl-275 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .curated-michelin-guided-fine-279 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .immediate-premium-global-lou-283 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-284 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .seat-map-preview-289 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .airplane-cross-section-290 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-293 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .available-294 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .selected-297 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .business-suite-300 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-302 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .occupied-303 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .row-1-306 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-308 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .row-2-313 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-314 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-318 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .line-319 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .row-3-321 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-322 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-323 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-324 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-327 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-328 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .row-4-330 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-331 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-332 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-333 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-335 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-336 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .rectangle-337 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-54 { background-color: #111827 !important; }
+  html[data-theme="dark"] .enair-booking-1 .business-62 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-57.enair-option-selected, html[data-theme="dark"] .enair-booking-1 .frame-59.enair-option-selected, html[data-theme="dark"] .enair-booking-1 .frame-61.enair-option-selected, html[data-theme="dark"] .enair-booking-1 .frame-63.enair-option-selected { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-114 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .enair-miles-select { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-260 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-booking-1 .enair-fare-selected { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-fare-continue:disabled { background-color: #1e293b !important; color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .footer-338 { background-color: #080d1a !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .enair-344 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .redefining-next-generation-a-345 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-347 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-350 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-353 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .frame-356 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-booking-1 .company-360 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .about-us-362 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .fleet-details-363 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .sustainability-364 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .careers-365 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .pressroom-366 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .travel-options-368 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .destinations-370 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .corporate-travel-371 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .global-lounge-network-372 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .loyalty-programs-373 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .partner-flights-374 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .support-376 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .help-center-378 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .baggage-claim-379 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .flight-status-380 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .refund-policies-381 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .accessible-travel-382 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .connect-384 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .contact-support-386 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .corporate-offices-387 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .affiliate-inquiries-388 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .strategic-alliances-389 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .developer-api-390 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .divider-392 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-booking-1 [class~="2026-enair-technologies-inc--394"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .privacy-policy-396 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .terms-of-use-397 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .regulatory-filings-398 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-booking-1 .menu-mobile { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-booking-1 .about-enair-17 { color: #f1f5f9 !important; }
+
+  /* --- Auto-mapped page scope: enair-destinations.css (.enair-destinations-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-destinations-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .sticky-navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .enair-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .book-flights-12 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .our-fleet-14 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .loyalty-16 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .about-enair-18 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .destinations-hero-21 { background-color: #111827 !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .discover-your-next-destinati-24 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .filter-container-25 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-26 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .all-regions-29 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-35 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .beach-36 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-37 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .city-38 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-39 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .adventure-40 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-41 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .cultural-42 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .interactive-visual-map-44 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .hover-tooltip-card-47 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .tokyo-japan-51 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .direct-route-via-hydrogen-fl-52 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-55 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-destinations-1 .explore-global-hubs-58 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-60, html[data-theme="dark"] .enair-destinations-1 .frame-73, html[data-theme="dark"] .enair-destinations-1 .frame-86, html[data-theme="dark"] .enair-destinations-1 .frame-99, html[data-theme="dark"] .enair-destinations-1 .frame-112, html[data-theme="dark"] .enair-destinations-1 .frame-125, html[data-theme="dark"] .enair-destinations-1 .frame-138, html[data-theme="dark"] .enair-destinations-1 .frame-151 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .rome-65 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-66 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .italy-8h-15m-68 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-69 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="420-70"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .kyoto-78 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-79 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .japan-13h-40m-81 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-82 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="650-83"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .new-york-91 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-92 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .united-states-6h-10m-94 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-95 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="350-96"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .sydney-104 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-105 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .australia-20h-05m-107 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-108 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="890-109"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .barcelona-117 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-118 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .spain-8h-50m-120 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-121 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="440-122"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .singapore-130 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-131 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .singapore-15h-20m-133 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-134 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="710-135"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .rio-de-janeiro-143 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-144 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .brazil-10h-30m-146 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-147 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="590-148"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .auckland-156 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-157 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .new-zealand-22h-15m-159 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-160 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="920-161"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .travel-inspiration-164 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .curated-travel-inspiration-167 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-173, html[data-theme="dark"] .enair-destinations-1 .frame-181, html[data-theme="dark"] .enair-destinations-1 .frame-189 { background-color: rgba(15, 23, 42, 0.88) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .explore-curated-plan-174, html[data-theme="dark"] .enair-destinations-1 .explore-curated-plan-182, html[data-theme="dark"] .enair-destinations-1 .explore-curated-plan-190 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .footer-193 { background-color: #080d1a !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .enair-199 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .redefining-next-generation-a-200 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .social-icons-201>div { border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .company-215, html[data-theme="dark"] .enair-destinations-1 .travel-options-223, html[data-theme="dark"] .enair-destinations-1 .support-231, html[data-theme="dark"] .enair-destinations-1 .connect-239 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .about-us-217, html[data-theme="dark"] .enair-destinations-1 .fleet-details-218, html[data-theme="dark"] .enair-destinations-1 .sustainability-219, html[data-theme="dark"] .enair-destinations-1 .careers-220, html[data-theme="dark"] .enair-destinations-1 .pressroom-221, html[data-theme="dark"] .enair-destinations-1 .destinations-225, html[data-theme="dark"] .enair-destinations-1 .corporate-travel-226, html[data-theme="dark"] .enair-destinations-1 .global-lounge-network-227, html[data-theme="dark"] .enair-destinations-1 .loyalty-programs-228, html[data-theme="dark"] .enair-destinations-1 .partner-flights-229, html[data-theme="dark"] .enair-destinations-1 .help-center-233, html[data-theme="dark"] .enair-destinations-1 .baggage-claim-234, html[data-theme="dark"] .enair-destinations-1 .flight-status-235, html[data-theme="dark"] .enair-destinations-1 .refund-policies-236, html[data-theme="dark"] .enair-destinations-1 .accessible-travel-237, html[data-theme="dark"] .enair-destinations-1 .contact-support-241, html[data-theme="dark"] .enair-destinations-1 .corporate-offices-242, html[data-theme="dark"] .enair-destinations-1 .affiliate-inquiries-243, html[data-theme="dark"] .enair-destinations-1 .strategic-alliances-244, html[data-theme="dark"] .enair-destinations-1 .developer-api-245 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .footer-bottom-246 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 [class~="2026-enair-technologies-inc--249"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .privacy-policy-251, html[data-theme="dark"] .enair-destinations-1 .terms-of-use-252, html[data-theme="dark"] .enair-destinations-1 .regulatory-filings-253 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .enair-map-frame { background-color: rgba(6, 182, 212, 0.16) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .enair-destination-map-city { background-color: #111827 !important; color: #cbd5e1 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .enair-destination-map-city[aria-pressed="true"] { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-destinations-1 .frame-32>div[aria-pressed="false"] { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-destinations-1 .frame-32>div[aria-pressed="false"]>div { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-destinations-1 .about-enair-17 { color: #f1f5f9 !important; }
+
+  /* --- Auto-mapped page scope: enair-experiences.css (.enair-experiences-1) --- */
+  html[data-theme="dark"] .enair-experiences-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-title-303 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-lead-304 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-figure-306, html[data-theme="dark"] .enair-experiences-1 .exp-figure-307, html[data-theme="dark"] .enair-experiences-1 .exp-figure-308 { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-figure-306 strong, html[data-theme="dark"] .enair-experiences-1 .exp-figure-307 strong, html[data-theme="dark"] .enair-experiences-1 .exp-figure-308 strong { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-figure-306 span, html[data-theme="dark"] .enair-experiences-1 .exp-figure-307 span, html[data-theme="dark"] .enair-experiences-1 .exp-figure-308 span { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-stories-320 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-card-322 { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-quote-324 { color: #cbd5e1 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-who-327 strong { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-who-327 span { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-cta-340 { border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-cta-copy-341 h2 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-cta-copy-341 p { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-mail-342 { color: #38bdf8 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-mail-342:hover { color: #38bdf8 !important; }
+  html[data-theme="dark"] .enair-experiences-1 .exp-secondary-345 { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; color: #f1f5f9 !important; }
+
+  /* --- Auto-mapped page scope: enair-fleet-experience.css (.enair-fleet-experience-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .menu-mobile { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .sticky-navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enair-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .destinations-9 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .book-flights-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .loyalty-16 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .about-enair-18 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .tag-23 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .our-hydrogen-hybrid-fleet-30 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-32 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enair-a350neo-h2-36 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .ultra-long-range-pioneer-uti-38 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-39 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .range-41 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="8-200-nm-42"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .capacity-44 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="310-passengers-45"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-49 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enair-787-dreamliner-e-53 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enhanced-with-ultra-quiet-el-55 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-56 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .range-58 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="7-400-nm-59"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .capacity-61 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="260-passengers-62"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-66 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enair-a380-superjumbo-x-70 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .the-pinnacle-of-our-fleet-fe-72 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-73 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .range-75 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="8-500-nm-76"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .capacity-78 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="480-passengers-79"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .the-cabins-rest-restoration-86 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-88 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .first-class-sanctuary-93 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .an-isolated-private-room-wit-96 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-98 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enclosed-private-suite-99 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-100 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .biometric-smart-bed-101 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-102 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .michelin-curated-caviar-menu-103 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-104 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .immersive-vr-cinema-setup-105 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-106 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .business-sanctuary-pods-111 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .sleek-biometric-pods-that-ad-114 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-116 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .biometric-seating-pods-117 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-118 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .full-lie-flat-conversion-119 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-120 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .glassmorphic-cocktail-bar-ac-121 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-122 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .studio-acoustics-wi-fi-123 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-124 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .premium-space-economy-129 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .generous-legroom-meets-speci-132 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-134 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .extending-calf-rests-135 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-136 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="13-3-inch-4k-smart-screen-137"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-138 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .gourmet-healthy-meal-selecti-139 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-140 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .dedicated-usb-c-fast-ports-141 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-142 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .comfort-economy-147 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .redesigning-the-standard-dyn-150 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-152 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .self-adapting-neck-cradles-153 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-154 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .ultra-thin-space-saving-shel-155 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-156 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .curated-wellness-snack-packs-157 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-158 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .personal-byod-device-mounts-159 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .entertainment-section-160 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .en-touch-smart-system-164 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .our-next-generation-in-fligh-165 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-167 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .personal-4k-oleds-168 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .true-black-high-contrast-imm-170 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-171 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .gigabit-satellite-172 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .work-stream-or-gaming-at-35--174 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-175 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .sync-ecosystem-176 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .adjust-lighting-and-track-fl-178 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .our-blueprint-for-absolute-z-183 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enair-is-dedicated-to-decoup-187 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .carbon-reduction-rate-191 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .goal-100-by-2028-194 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-195 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .saf-integration-in-hybrid-fl-199 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .goal-100-by-2027-202 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-203 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .aerodynamic-efficiency-index-207 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .compared-to-legacy-fleets-210 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-211 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .footer-213 { background-color: #080d1a !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .enair-219 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .redefining-next-generation-a-220 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-222 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-224 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-226 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .frame-228 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .company-231 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .about-us-233 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .fleet-details-234 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .sustainability-235 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .careers-236 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .pressroom-237 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .experiexperience-239 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .personas-241 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .support-243 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .help-center-245 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .baggage-claim-246 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .flight-status-247 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .refund-policies-248 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .accessible-travel-249 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .connect-251 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .contact-support-253 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .corporate-offices-254 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .affiliate-inquiries-255 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .strategic-alliances-256 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .developer-api-257 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .divider-259 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 [class~="2026-enair-technologies-inc--261"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .privacy-policy-263 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .terms-of-use-264 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .regulatory-filings-265 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-fleet-experience-1 .about-enair-17 { color: #f1f5f9 !important; }
+
+  /* --- Auto-mapped page scope: enair-homepage.css (.enair-homepage-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-homepage-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .sticky-navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .enair-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .destinations-9 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .book-flights-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .our-fleet-13 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .loyalty-15 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .about-enair-17 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .tag-22 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .fly-beyond-boundaries-24 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .redefining-air-travel-throug-25 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .search-bar-container-26 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .from-28 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .new-york-jfk-32 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .line-33 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .to-35 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .london-lhr-39 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .line-40 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .departure-42 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 [class~="28-mar-2026-46"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .line-47 { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .passengers-49 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 [class~="2-adults-economy-53"] { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .search-action-54 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-homepage-1 .why-choose-enair-59 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-61 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .ai-powered-routes-66 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .our-neural-scheduling-engine-67 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-68 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .zero-emission-fleet-73 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .we-utilize-next-generation-h-74 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-75 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .seamless-digital-journey-80 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .no-check-in-desks-no-lines-b-81 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-82 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .global-lounge-network-87 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .access-glassmorphic-premium--88 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .map-section-home-89 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .explore-our-global-network-93 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .click-any-destination-on-the-94 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .map-illustration-95 { background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .new-york-101 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .london-104 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .dubai-107 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .tokyo-110 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .sydney-113 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .s-o-paulo-116 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .popular-destinations-121 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-123 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-126 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-130 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .paris-134 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .france-135 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .fares-from-138 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-144 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .bali-148 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .indonesia-149 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .fares-from-152 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-158 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .reykjavik-162 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .iceland-163 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .fares-from-166 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-172 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .cape-town-176 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .south-africa-177 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .fares-from-180 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .stats-banner-186 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .destinations-globally-189 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .passengers-transported-192 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .on-time-arrival-rate-195 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .average-flight-rating-198 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .footer-199 { background-color: #080d1a !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .enair-205 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .redefining-next-generation-a-206 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-208 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-211 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-214 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .frame-217 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .company-221 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .about-us-223 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .fleet-details-224 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .sustainability-225 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .careers-226 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .pressroom-227 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .travel-options-229 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .destinations-231 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .corporate-travel-232 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .global-lounge-network-233 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .loyalty-programs-234 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .partner-flights-235 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .support-237 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .help-center-239 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .baggage-claim-240 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .flight-status-241 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .refund-policies-242 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .accessible-travel-243 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .connect-245 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .contact-support-247 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .corporate-offices-248 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .affiliate-inquiries-249 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .strategic-alliances-250 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .developer-api-251 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .divider-253 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-homepage-1 [class~="2026-enair-technologies-inc--255"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .privacy-policy-257 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .terms-of-use-258 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .regulatory-filings-259 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .enair-map-frame { background-color: rgba(6, 182, 212, 0.16) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .enair-map-picker { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .enair-map-city { background-color: #111827 !important; color: #cbd5e1 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .enair-map-city[aria-pressed="true"] { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-homepage-1 .home-destination-card { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .home-destination-city { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .home-destination-country { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .home-destination-bottom { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-section-300 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-title-303 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-caption-304 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-card-306, html[data-theme="dark"] .enair-homepage-1 .experience-card-314 { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #182235 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-quote-308, html[data-theme="dark"] .enair-homepage-1 .experience-quote-316 { color: #cbd5e1 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-name-312, html[data-theme="dark"] .enair-homepage-1 .experience-name-320 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-meta-313, html[data-theme="dark"] .enair-homepage-1 .experience-meta-321 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-more-322 { color: #38bdf8 !important; }
+  html[data-theme="dark"] .enair-homepage-1 .experience-more-322:hover { color: #38bdf8 !important; }
+
+  /* --- Auto-mapped page scope: enair-loyalty.css (.enair-loyalty-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .menu-mobile { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .sticky-navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .enair-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .destinations-9 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .book-flights-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .our-fleet-13 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .about-enair-18 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .tag-23 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .sleek-cards-ascending-privil-30 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-32 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .key-privileges-41 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .priority-boarding-group-b-45 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .standard-lounge-access-pass--48 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="10-bonus-miles-earning-rate-51"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .complimentary-seat-selection-54 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-55 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .key-privileges-64 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .priority-boarding-group-a-68 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .unlimited-global-lounge-entr-71 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="25-bonus-miles-earning-rate-74"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .extra-baggage-allowance-12kg-77 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-78 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .key-privileges-87 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .first-class-biometric-boardi-91 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .sanctuary-lounge-access-comp-94 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="50-bonus-miles-earning-rate-97"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .complimentary-cabin-upgrade--100 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-101 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .key-privileges-110 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .private-pod-escort-boarding-114 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .vip-lounge-private-rest-suit-117 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="100-bonus-miles-earning-rate-120"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .instant-concierge-unlimited--123 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .how-the-ecosystem-works-127 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-129 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="01-130"] { color: rgba(167, 139, 250, 0.34) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .fly-earn-132 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .accrue-enmiles-on-every-sing-133 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-134 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="02-135"] { color: rgba(167, 139, 250, 0.34) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .reach-new-tiers-137 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .scale-through-silver-gold-pl-138 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-139 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="03-140"] { color: rgba(167, 139, 250, 0.34) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .redeem-rewards-142 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .convert-your-accrued-miles-t-143 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .miles-calculator-144 { background-color: #111827 !important; border-top-color: rgba(148, 163, 184, 0.18) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .calculate-your-earned-enmile-147 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-149 { background-color: #182235 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .from-152 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-153 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .new-york-jfk-154 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .to-156 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-157 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .london-lhr-158 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .fare-class-161 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-162 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .business-sanctuary-163 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .current-tier-165 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-166 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .gold-member-167 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-168 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-loyalty-1 .rectangle-175 { background-color: #111827 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .begin-your-premium-digital-j-183 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-184 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .enair-loyalty-1 .footer-186 { background-color: #080d1a !important; border-top-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .enair-192 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .redefining-next-generation-a-193 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-195 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-197 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-199 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-201 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .company-204 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .about-us-206 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .fleet-details-207 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .sustainability-208 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .careers-209 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .pressroom-210 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .travel-options-212 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .destinations-214 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .corporate-travel-215 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .global-lounge-network-216 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .loyalty-programs-217 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .partner-flights-218 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .support-220 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .help-center-222 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .baggage-claim-223 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .flight-status-224 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .refund-policies-225 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .accessible-travel-226 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .connect-228 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .contact-support-230 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .corporate-offices-231 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .affiliate-inquiries-232 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .strategic-alliances-233 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .developer-api-234 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .divider-236 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .enair-loyalty-1 [class~="2026-enair-technologies-inc--238"] { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .privacy-policy-240 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .terms-of-use-241 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .regulatory-filings-242 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .frame-153, html[data-theme="dark"] .enair-loyalty-1 .frame-157 { background: #111827 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .enair-miles-select { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .enair-miles-select option { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enair-loyalty-1 .about-enair-17 { color: #f1f5f9 !important; }
+
+  /* --- Auto-mapped page scope: enair-rewards-enrollment.css (.enrollment-page) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-nav { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-brand { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-back { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-back:hover { color: #c4b5fd !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-eyebrow { color: #38bdf8 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-description { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-benefits { color: #cbd5e1 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-benefits li:before { color: #38bdf8 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-form, html[data-theme="dark"] .enrollment-page .enrollment-success { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-form p { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-form label { color: #cbd5e1 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-form input, html[data-theme="dark"] .enrollment-page .enrollment-form select { border-color: rgba(148, 163, 184, 0.18) !important; background-color: #111827 !important; color: #f1f5f9 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-success-icon { background-color: rgba(16, 185, 129, 0.16) !important; color: #34d399 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-success-copy { color: #94a3b8 !important; }
+  html[data-theme="dark"] .enrollment-page .enrollment-footer { border-top-color: rgba(148, 163, 184, 0.18) !important; }
+
+  /* --- Auto-mapped page scope: lab7.css (.lab-main) --- */
+  html[data-theme="dark"] .lab-main .card { background-color: #111827 !important; }
+  html[data-theme="dark"] .lab-main .field.has-error .error { color: #fca5a5 !important; }
+  html[data-theme="dark"] .lab-main .alert-error { background-color: rgba(239, 68, 68, 0.16) !important; color: #fca5a5 !important; }
+  html[data-theme="dark"] .lab-main .flight-row { background-color: #111827 !important; }
+  html[data-theme="dark"] .lab-main .error-banner { background-color: rgba(239, 68, 68, 0.16) !important; color: #fca5a5 !important; }
+  html[data-theme="dark"] .lab-main .tabs button.on { background-color: #111827 !important; }
+
+  /* --- Auto-mapped page scope: mobile-booking.css (.mobile-booking-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .mobile-booking-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .wordmark-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .header-9 { background-color: #111827 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .title-11 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .connector-16 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .mobile-booking-1 .number-18 { background-color: #182235 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-19 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .connector-20 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .mobile-booking-1 .number-22 { background-color: #182235 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-23 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .connector-24 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .mobile-booking-1 .number-26 { background-color: #182235 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-27 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .trip-type-29 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .label-33 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .field-34 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .label-35 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-36 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .control-38 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .field-41 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .label-42 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-43 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .field-45 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .label-46 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-47 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .field-48 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .label-49 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-50 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .field-51 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .label-52 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .value-53 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .results-56 { background-color: #182235 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .title-57 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .flight-option-58 { background-color: #111827 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .number-64 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .price-65 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .time-68 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .airport-69 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .time-72 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .airport-73 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .flight-option-76 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .number-82 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .price-83 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .time-86 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .airport-87 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .time-90 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .airport-91 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .button-92 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+  html[data-theme="dark"] .mobile-booking-1 .flight-option-94 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-booking-1 .number-100 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .price-101 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .time-104 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .airport-105 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .time-108 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .airport-109 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-booking-1 .button-110 { background-color: #25324d !important; box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.32); }
+
+  /* --- Auto-mapped page scope: mobile-homepage.css (.mobile-homepage-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .wordmark-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .tag-11 { background-color: #111827 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .title-13 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .description-14 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .quick-search-15 { background-color: #111827 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .field-17 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .label-18 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .value-19 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .field-20 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .label-21 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .value-22 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .field-24 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .label-25 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .value-26 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .field-27 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .label-28 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .value-29 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .title-35 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .card-36 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .title-40 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .description-41 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .card-42 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .title-46 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .description-47 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .card-48 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .title-52 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .description-53 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .popular-destinations-54 { background-color: #111827 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .title-55 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .destination-card-56 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .city-60 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .destination-card-63 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .mobile-homepage-1 .city-67 { color: #f1f5f9 !important; }
+
+  /* --- Auto-mapped page scope: nair-high-user-personas.css (.nair-high-user-personas-1) --- */
+  html[data-theme="dark"] body { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 { background-color: #0b1120 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .navigation-2 { background-color: rgba(11, 17, 32, 0.9) !important; border-bottom-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .wordmark-6 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .context-7 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .title-13 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .description-14 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .label-17 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .persona-card-19 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .profile-20 { background-color: rgba(6, 182, 212, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .name-24 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .age-25 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .role-tag-27 { background-color: #111827 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .label-28 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .goals-35 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-38 { background-color: rgba(6, 182, 212, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-40 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-42 { background-color: rgba(6, 182, 212, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-44 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-46 { background-color: rgba(6, 182, 212, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-48 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .divider-49 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .pain-points-53 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-56 { background-color: rgba(239, 68, 68, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-58 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-60 { background-color: rgba(239, 68, 68, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-62 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .persona-card-63 { background-color: #111827 !important; border-color: rgba(148, 163, 184, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .profile-64 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .name-68 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .age-69 { color: #94a3b8 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .role-tag-71 { background-color: #111827 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .label-72 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .goals-79 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-82 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-84 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-86 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-88 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-90 { background-color: rgba(139, 92, 246, 0.18) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-92 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .divider-93 { background-color: #1e293b !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .pain-points-97 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-100 { background-color: rgba(239, 68, 68, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-102 { color: #f1f5f9 !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .marker-104 { background-color: rgba(239, 68, 68, 0.16) !important; }
+  html[data-theme="dark"] .nair-high-user-personas-1 .item-106 { color: #f1f5f9 !important; }
 }

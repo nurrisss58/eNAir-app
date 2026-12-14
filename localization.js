@@ -264,10 +264,17 @@
   })();
 
   function ensureThemeStylesheet() {
-    if (document.querySelector('link[href="theme.css"]')) return;
+    var existing = document.querySelector('link[href="theme.css"], link[data-enair-theme]');
+    if (existing) {
+      if (document.head && document.head.lastElementChild !== existing) {
+        document.head.appendChild(existing);
+      }
+      return;
+    }
     var link = document.createElement('link');
     link.rel = 'stylesheet';
     link.href = 'theme.css';
+    link.dataset.enairTheme = '1';
     document.head.appendChild(link);
   }
 
@@ -416,11 +423,13 @@
 
       var currencyGroup = document.createElement('div');
       currencyGroup.className = 'enair-local-group';
-      [['KZT', '₸'], ['USD', '$'], ['EUR', '€']].forEach(function (pair) {
+      [['KZT', '₸', 'Kazakhstani tenge (KZT)'], ['USD', '$', 'US dollar (USD)'], ['EUR', '€', 'Euro (EUR)']].forEach(function (pair) {
         var button = document.createElement('button');
         button.type = 'button';
         button.dataset.currency = pair[0];
-        button.textContent = pair[1] + ' ' + pair[0];
+        button.textContent = pair[1];
+        button.title = pair[2];
+        button.setAttribute('aria-label', pair[2]);
         button.addEventListener('click', function () { setCurrency(pair[0]); });
         currencyGroup.appendChild(button);
       });
@@ -484,6 +493,7 @@
   function start() {
     watchLateContent();
     buildControls();
+    ensureThemeStylesheet();
     applyPrices();
     if (currentLanguage !== 'en') applyLanguage(currentLanguage);
     // Restore the language stored on the account when the browser has no choice yet.
